@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Price Finder</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <h1>💰 Price Finder</h1>
+      <button id="refreshBtn" class="btn-icon" title="Обновить">⟳</button>
+    </header>
+
+    <div id="currentProduct" class="product-card">
+      <div class="product-loading" id="loadingState">
+        <div class="spinner"></div>
+        <p>Загрузка данных...</p>
+      </div>
+    </div>
+
+    <div id="errorState" class="state-message hidden">
+      <p>😕 Не удалось определить товар</p>
+      <p class="hint">Откройте страницу товара на Wildberries, Ozon или Яндекс.Маркете</p>
+    </div>
+
+    <div id="noDataState" class="state-message hidden">
+      <p>🔍 Этот сайт пока не поддерживается</p>
+      <p class="hint">Price Finder работает на Wildberries, Ozon и Яндекс.Маркете</p>
+    </div>
+
+    <div id="comparison" class="comparison hidden">
+      <h2 class="section-title">Сравнение цен</h2>
+      <div class="keyword-row">
+        <span class="keyword-label">🔑 Важное слово:</span>
+        <input type="text" id="keywordInput" class="keyword-input" placeholder="напр. ортопедический" maxlength="40">
+        <button id="keywordApplyBtn" class="keyword-btn">Найти</button>
+      </div>
+      <div id="resultsList" class="results-list"></div>
+    </div>
+
+    <footer class="footer">
+      <button id="clearCacheBtn" class="btn-text">Очистить кеш</button>
+      <span class="version">v1.0</span>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
